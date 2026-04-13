@@ -1,0 +1,25 @@
+[Unit]
+Description=MyApp Frontend Service
+After=network.target myapp-backend.service
+Wants=network.target
+Requires=myapp-backend.service
+
+[Service]
+Type=forking
+User=myapp
+Group=myapp
+WorkingDirectory=/opt/myapp/frontend
+EnvironmentFile=-/opt/myapp/.env
+ExecStart=/opt/myapp/scripts/frontend-start.sh
+ExecStop=/opt/myapp/scripts/frontend-stop.sh
+PIDFile=/opt/myapp/run/frontend.pid
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=20
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

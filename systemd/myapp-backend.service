@@ -1,0 +1,24 @@
+[Unit]
+Description=MyApp Backend Service
+After=network.target
+Wants=network.target
+
+[Service]
+Type=forking
+User=myapp
+Group=myapp
+WorkingDirectory=/opt/myapp/backend
+EnvironmentFile=-/opt/myapp/.env
+ExecStart=/opt/myapp/scripts/backend-start.sh
+ExecStop=/opt/myapp/scripts/backend-stop.sh
+PIDFile=/opt/myapp/run/backend.pid
+Restart=always
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=20
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

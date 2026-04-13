@@ -1,0 +1,24 @@
+[Unit]
+Description=MyApp Web Application (Node/React + Python)
+After=network.target
+
+[Service]
+Type=simple
+User=myapp
+Group=myapp
+WorkingDirectory=/opt/myapp
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/myapp/start.sh
+ExecStop=/opt/myapp/stop.sh
+Restart=always
+RestartSec=5
+
+# Logs en journald
+StandardOutput=journal
+StandardError=journal
+
+# Tiempo de parada
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
